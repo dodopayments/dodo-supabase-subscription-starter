@@ -11,6 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { Calendar, CreditCard } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { metadataString } from "@/lib/metadata";
 import {
   CancelSubscriptionDialog,
   type CancelSubscriptionDialogProps,
@@ -45,7 +46,7 @@ export function SubscriptionManagement({
   );
 
   const features = currentPlanDetails
-    ? JSON.parse(currentPlanDetails?.metadata.features || "[]")
+    ? JSON.parse(metadataString(currentPlanDetails?.metadata, "features") || "[]")
     : freePlan.features;
 
   return (

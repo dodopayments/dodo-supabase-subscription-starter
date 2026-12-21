@@ -7,6 +7,7 @@ import { Toggle } from "@/components/ui/toggle";
 import { Label } from "@/components/ui/label";
 
 import { cn } from "@/lib/utils";
+import { metadataString } from "@/lib/metadata";
 import {
   Dialog,
   DialogClose,
@@ -250,7 +251,7 @@ export function UpdatePlanDialog({
                                   className="flex-shrink-0"
                                 >
                                   {
-                                    JSON.parse(plan.metadata?.features || "[]")
+                                    JSON.parse(metadataString(plan.metadata, "features") || "[]")
                                       .length
                                   }{" "}
                                   Features
@@ -260,12 +261,12 @@ export function UpdatePlanDialog({
                             <p className="text-xs text-muted-foreground mt-1">
                               {plan.description}
                             </p>
-                            {JSON.parse(plan.metadata?.features || "[]")
+                            {JSON.parse(metadataString(plan.metadata, "features") || "[]")
                               .length > 0 && (
                               <div className="pt-3">
                                 <div className="flex flex-wrap gap-2">
                                   {JSON.parse(
-                                    plan.metadata?.features || "[]"
+                                    metadataString(plan.metadata, "features") || "[]"
                                   ).map(
                                     (feature: string, featureIndex: number) => (
                                       <div

@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 
 import { cn } from "@/lib/utils";
+import { metadataString } from "@/lib/metadata";
 import { Circle, LoaderCircle, X } from "lucide-react";
 import { SelectSubscription } from "@/lib/drizzle/schema";
 import { ProductListResponse } from "dodopayments/resources/index.mjs";
@@ -206,7 +207,7 @@ export function CancelSubscriptionDialog({
               </div>
               <div className="flex flex-col gap-2">
                 {plan &&
-                  JSON.parse(currentPlanDetails?.metadata.features || "[]").map(
+                  JSON.parse(metadataString(currentPlanDetails?.metadata, "features") || "[]").map(
                     (feature: string, index: number) => (
                       <div key={index} className="flex items-center gap-2">
                         <Circle className="w-2 h-2 fill-primary text-primary" />
