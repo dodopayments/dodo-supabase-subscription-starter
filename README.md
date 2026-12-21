@@ -60,13 +60,11 @@ Before you begin, ensure you have the following installed:
 git clone https://github.com/dodopayments/dodo-supabase-subscription-starter.git
 cd dodo-supabase-subscription-starter
 
-# Install dependencies
+# Install dependencies (the repository ships a bun.lock)
 bun install
-# or
-npm install
-# or
-pnpm install
 ```
+
+The repository ships only a `bun.lock`, so `bun install` gives you the tested dependency versions. npm and pnpm resolve versions from `package.json` instead. With npm, run `npm install --legacy-peer-deps`: `@dodopayments/nextjs` 0.4.0 declares a `next@^16.3.5` peer dependency, while this starter stays on Next.js 15.
 
 ### 2. Create a Supabase Project
 
