@@ -12,6 +12,7 @@ const compat = new FlatCompat({
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
+    // Global ignores must be in an object of their own to apply to every config.
     ignores: [
       "node_modules/**",
       ".next/**",
@@ -20,6 +21,8 @@ const eslintConfig = [
       "next-env.d.ts",
       "supabase/**",
     ],
+  },
+  {
     rules: {
       "@typescript-eslint/no-explicit-any": "off",
       "@typescript-eslint/no-unused-vars": "off",
