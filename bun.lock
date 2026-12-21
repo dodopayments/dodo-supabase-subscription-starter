@@ -5,7 +5,7 @@
     "": {
       "name": "dodo-supabase-subscription-starter",
       "dependencies": {
-        "@dodopayments/nextjs": "^0.4.0",
+        "@dodopayments/nextjs": "^0.4.1",
         "@hookform/resolvers": "^5.2.1",
         "@radix-ui/react-accordion": "^1.2.12",
         "@radix-ui/react-alert-dialog": "^1.1.15",
@@ -87,7 +87,7 @@
 
     "@dodopayments/core": ["@dodopayments/core@1.1.0", "", { "dependencies": { "dodopayments": "^2.67.0", "standardwebhooks": "^1.0.0" }, "peerDependencies": { "zod": "^3.25.0 || ^4.0.0" } }, "sha512-wUw+wB7rCzVKu52ovOzkLceBIgPYqqugD0onbwGzncP8AtM/2CaPvnp49dxoA54RUpk3GKBvFITf9RhS9qxYPg=="],
 
-    "@dodopayments/nextjs": ["@dodopayments/nextjs@0.4.0", "", { "dependencies": { "@dodopayments/core": "^1.0.0" }, "peerDependencies": { "next": "^16.3.5", "zod": "^3.25.0 || ^4.0.0" } }, "sha512-VGKpfwb6/yNcSzvOpZQjcFm8VBLuJK7gS1Mlu9mTAo88Ya885ot6Cj9mO/+beF/GxwyF8tvuUIAaO2FSz4fwyA=="],
+    "@dodopayments/nextjs": ["@dodopayments/nextjs@0.4.1", "", { "dependencies": { "@dodopayments/core": "^1.0.0" }, "peerDependencies": { "next": "^14.0.0 || ^15.0.0 || ^16.0.0", "zod": "^3.25.0 || ^4.0.0" } }, "sha512-RnsLGagymPTtS1IFTf+pz+Xejg7N/n0zR+T4HM5uA2t7hjWWzWDdTdEmtGQY6TWokXjJ6K4yRQlMDlkjoTFKQw=="],
 
     "@drizzle-team/brocli": ["@drizzle-team/brocli@0.10.2", "", {}, "sha512-z33Il7l5dKjUgGULTqBsQBQwckHh5AbIuxhdsIxDDiZAzBOrZO6q9ogcWC65kU382AfynTfgNumVcNIjuIua6w=="],
 

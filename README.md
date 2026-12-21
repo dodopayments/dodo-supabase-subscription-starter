@@ -64,7 +64,7 @@ cd dodo-supabase-subscription-starter
 bun install
 ```
 
-The repository ships only a `bun.lock`, so `bun install` gives you the tested dependency versions. npm and pnpm resolve versions from `package.json` instead. With npm, run `npm install --legacy-peer-deps`: `@dodopayments/nextjs` 0.4.0 declares a `next@^16.3.5` peer dependency, while this starter stays on Next.js 15.
+The repository ships only a `bun.lock`, so `bun install` gives you the tested dependency versions. npm and pnpm resolve versions from `package.json` instead. `npm install` works without extra flags.
 
 ### 2. Create a Supabase Project
 
