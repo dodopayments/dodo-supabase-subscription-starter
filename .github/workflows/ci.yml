@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # Placeholders: the checks only build and type-check, they never call Supabase or Dodo Payments.
+      NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+      SUPABASE_SERVICE_ROLE_KEY: placeholder-service-role-key
+      DATABASE_URL: postgresql://postgres:postgres@localhost:54322/postgres
+      DODO_PAYMENTS_API_KEY: placeholder-api-key
+      DODO_WEBHOOK_SECRET: whsec_dGhpc19pc19hX3BsYWNlaG9sZGVyX3ZhbHVl
+      DODO_PAYMENTS_ENVIRONMENT: test_mode
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.4"
+      - name: Block malicious packages (safe-chain)
+        uses: dodopayments/safe-chain-action@40f16a735d6ecc13992f0d2fde6e56a4da5e54e8 # v1.0.0
+        with:
+          enabled: ${{ vars.SAFE_CHAIN_ENABLED != 'false' }}
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run lint
+      - run: bun test
+      - run: bun run build
