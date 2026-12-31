@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: weekly
     groups:
+      bun-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       dodo:
         patterns:
           - "dodopayments*"
@@ -13,3 +17,8 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    groups:
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
