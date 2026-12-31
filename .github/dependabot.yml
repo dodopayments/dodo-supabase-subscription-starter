@@ -17,3 +17,8 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    groups:
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
