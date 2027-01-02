@@ -41,15 +41,12 @@ Deno.serve(async (req) => {
 
   const webhook = new Webhook(dodoWebhookSecret);
   const rawBody = await req.text();
-  const event = JSON.parse(rawBody);
 
   const webhookHeaders = {
     "webhook-id": req.headers.get("webhook-id") || "",
     "webhook-signature": req.headers.get("webhook-signature") || "",
     "webhook-timestamp": req.headers.get("webhook-timestamp") || "",
   };
-
-  console.info(`Received ${event.type} event`);
 
   try {
     await webhook.verify(rawBody, webhookHeaders);
@@ -60,6 +57,11 @@ Deno.serve(async (req) => {
       headers: corsHeaders,
     });
   }
+
+  // Parse after the signature check. verify() parses the body too, so this cannot throw.
+  const event = JSON.parse(rawBody);
+
+  console.info(`Received ${event.type} event`);
 
   try {
     switch (event.type) {
