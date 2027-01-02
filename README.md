@@ -47,7 +47,7 @@ This boilerplate helps you quickly set up a subscription-based SaaS with authent
 
 Before you begin, ensure you have the following installed:
 
-- **Node.js** (v18 or higher) or **Bun** (v1.0 or higher)
+- **Node.js** (v22 or higher) or **Bun** (v1.0 or higher)
 - **Git** for cloning the repository
 - A **Supabase** account ([sign up here](https://app.supabase.com))
 - A **Dodo Payments** account ([sign up here](https://dashboard.dodopayments.com))
