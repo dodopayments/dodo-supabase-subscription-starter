@@ -51,7 +51,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^4.1.0",
-    "dodopayments": "^2.67.0",
+    "dodopayments": "^2.74.0",
     "dotenv": "^17.2.1",
     "drizzle-orm": "^0.44.5",
     "embla-carousel-react": "^8.6.0",
